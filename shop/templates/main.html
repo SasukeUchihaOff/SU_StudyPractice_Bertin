@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Тропа</title>
+    <link rel="icon" href="{% static 'app.ico' %}">
+    <style>
+        *{font-family: calibri;}
+        .product-card{
+            display: flex;
+            border: 1px solid black;
+            margin: 10px;
+            padding: 10px;
+            max-width: 756px;
+        }
+        .product-img{
+            width: 256px;
+        }
+        .product-info{
+            flex:1;
+        }
+        .product-title{
+            text-align: center;
+            padding-bottom: 30px
+        }
+    </style>
+</head>
+
+
+<body>
+    <div class="header">
+        <div style="display: flex; align-items: center; gap: 10px">
+            <img src="{% static "logo.png" %}" style="width: 128px;">
+        </div>
+    </div>
+
+
+    <h1>Каталог Товаров</h1>
+    {% for product in  products %}
+    <div class="product-card" style="background-color: {{ product.bg_color }}">
+        <div><img src="{% if product.image %}{% static product.image %}{% else %}
+            {% static 'picture.png' %}{% endif %}"
+            onerror="this.src='{% static 'picture.png' %}'"
+            class="product-img"></div>
+            <div class="product-info">
+            <div class="product-title">{{ product.factoryid }} | {{product.productname}} </div>
+            <div>Категория: {{ product.categoryid }} </div>
+            <div>Колличество: {{ product.count_as_word }} </div>
+            <div>Состав: {{ product.material }} </div>
+        </div>
+        <div>
+            {% if not product.has_prev_month_orders %}
+                <div><b>Цена со скидкой: {{ product.discounted_price }}</b></div>
+                <div style="color: grey;">Старая цена: {{ product.price }}</div>
+            {% else %}
+                <div><b>Цена: {{ product.price }}</b></div>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</body>
+</html>
