@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ product.productname }} — Тропа</title>
+    <link rel="icon" href="{% static 'app.ico' %}">
+    <style>
+        *{font-family: calibri;}
+        .card{
+            display: flex;
+            border: 1px solid black;
+            margin: 10px;
+            padding: 15px;
+            max-width: 756px;
+            gap: 20px;
+        }
+    </style>
+</head>
+<body>
+    <p><a href="{% url 'main' %}">← Назад в каталог</a> | <a href="{% url 'cart' %}">Корзина</a></p>
+    <h1>{{ product.factoryid }} | {{ product.productname }}</h1>
+
+    <div class="card">
+        <div>
+            <img src="{% if product.image %}{% static product.image %}{% else %}{% static 'picture.png' %}{% endif %}"
+                 onerror="this.src='{% static 'picture.png' %}'"
+                 style="width: 256px;">
+        </div>
+        <div>
+            <p><b>Категория:</b> {{ product.categoryid }}</p>
+            <p><b>Состав:</b> {{ product.material }}</p>
+            <p><b>Описание:</b> {{ product.description }}</p>
+            {% if not product.has_prev_month_orders %}
+                <p><b>Цена со скидкой: {{ product.discounted_price }} Р</b> <span style="color: grey;">(Старая цена: {{ product.price }} Р)</span></p>
+            {% else %}
+                <p><b>Цена: {{ product.price }} Р</b></p>
+            {% endif %}
+
+            <h3>Доступные исполнения:</h3>
+            {% for si in product.stockitems_set.all %}
+                {% if si.available > 0 %}
+                <form method="post" style="margin-bottom: 10px;">
+                    {% csrf_token %}
+                    <input type="hidden" name="si_id" value="{{ si.id }}">
+                    <span><b>{{ si.variantid }}</b> — в наличии: {{ si.available }} шт.</span>
+                    <input type="number" name="amount" value="1" min="1" max="{{ si.available }}" style="width: 50px;">
+                    <button type="submit">Добавить в заказ</button>
+                </form>
+                {% endif %}
+            {% empty %}
+                <p>Нет доступных исполнений</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

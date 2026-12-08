@@ -1,0 +1,21 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход в систему — Тропа</title>
+    <link rel="icon" href="{% static 'app.ico' %}">
+</head>
+<body style="font-family: Calibri;">
+    <h1>Вход в систему</h1>
+    {% if error %}
+        <div style="color: red; margin-bottom: 10px;"><b>Ошибка:</b> {{ error }}</div>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="login" placeholder="Введите логин" required>
+        <button type="submit">Войти</button>
+    </form>
+    <p><a href="{% url 'main' %}">← Назад в каталог</a></p>
+</body>
+</html>

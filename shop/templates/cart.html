@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказ — Тропа</title>
+    <link rel="icon" href="{% static 'app.ico' %}">
+    <style>
+        *{font-family: calibri;}
+        .item-card{
+            border: 1px solid black;
+            margin: 10px 0;
+            padding: 10px;
+            max-width: 600px;
+        }
+    </style>
+</head>
+<body>
+    <p><a href="{% url 'main' %}">← Назад в каталог</a></p>
+    <h1>Текущий заказ</h1>
+
+    {% for item in items %}
+        <div class="item-card">
+            <div><b>{{ item.si.productid.factoryid }} | {{ item.si.productid.productname }}</b></div>
+            <div>Исполнение: {{ item.si.variantid }}</div>
+            <div>Количество: {{ item.count }} шт.</div>
+            <div>Сумма: <b>{{ item.sum }} Р</b></div>
+        </div>
+    {% empty %}
+        <p>В заказе пока нет позиций.</p>
+    {% endfor %}
+
+    <h3>Итоговая сумма: {{ total }} Р</h3>
+
+    <form method="post" style="display: inline;">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="confirm">
+        <button type="submit">Подтвердить</button>
+    </form>
+
+    <form method="post" style="display: inline; margin-left: 10px;">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="cancel">
+        <button type="submit">Отменить</button>
+    </form>
+</body>
+</html>
