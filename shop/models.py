@@ -52,6 +52,14 @@ class Orders(models.Model):
     class Meta:
         managed = False
         db_table = 'Orders'
+        
+    @property
+    def total_sum(self):
+        return sum((op.amount or 0) * (op.priceperunit or 0) for op in self.orderpositions_set.all())
+
+    def __str__(self):
+        return f"Заказ №{self.orderid} от {self.orderdate}"
+
 
 
 class Products(models.Model):
@@ -98,6 +106,10 @@ class Products(models.Model):
             prev_month = (date.today().replace(day=1) - timedelta(days=1)).strftime('%Y-%m')
             return Orderpositions.objects.filter(productid=self, orderid__orderdate__startswith=prev_month).exists()
     
+    def __str__(self):
+        return f"{self.factoryid} | {self.productname}"
+    
+    
 class Roles(models.Model):
     roleid = models.AutoField(db_column='RoleID', primary_key=True)  # Field name made lowercase.
     role = models.TextField(db_column='Role', blank=True, null=True)  # Field name made lowercase.
@@ -105,6 +117,9 @@ class Roles(models.Model):
     class Meta:
         managed = False
         db_table = 'Roles'
+        
+    def __str__(self):
+        return self.role
 
 
 class Stockitems(models.Model):
@@ -116,6 +131,9 @@ class Stockitems(models.Model):
     class Meta:
         managed = False
         db_table = 'StockItems'
+        
+    def __str__(self):
+        return f"{self.productid} — {self.variantid} ({self.available} шт.)"
 
 
 class Subcategories(models.Model):
@@ -138,6 +156,10 @@ class Users(models.Model):
     class Meta:
         managed = False
         db_table = 'Users'
+        
+    def __str__(self):
+        return f"{self.lastname or ''} {self.firstname or ''} {self.middlename or ''}".strip()
+
 
 
 class Variants(models.Model):
@@ -147,3 +169,6 @@ class Variants(models.Model):
     class Meta:
         managed = False
         db_table = 'Variants'
+        
+    def __str__(self):
+        return self.variant or ""
