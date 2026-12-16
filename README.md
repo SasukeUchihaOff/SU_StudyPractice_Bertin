@@ -10,6 +10,7 @@
 ## Запуск
 ```bash
 pip install -r requirements.txt
+python manage.py migrate
 python manage.py runserver
 ```
 Приложение доступно по [адресу](http://127.0.0.1:8000/).
